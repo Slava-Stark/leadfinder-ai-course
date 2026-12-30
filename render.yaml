@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: leadfinder-ai
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DEMO_CODE
+        sync: false
+      - key: ZAI_API_KEY
+        sync: false
+      - key: AI_MAX_REQUESTS_PER_DAY
+        value: "30"
